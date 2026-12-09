@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Post a Job - SkillBridge</title>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f172a, #312e81);
+            font-family: Arial;
+            color: white;
+            padding: 30px;
+        }
+
+        .container {
+            background: #1e293b;
+            max-width: 450px;
+            margin: 30px auto;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        h1 {
+            color: #a78bfa;
+            text-align: center;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+            background: #0f172a;
+            border: 1px solid #475569;
+            border-radius: 7px;
+            color: white;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #7c3aed;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Post a New Job</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Job Title</label>
+        <input type="text" name="title"
+               placeholder="Job Title" required>
+
+        <label>Job Type</label>
+        <select name="job_type" required>
+            <option value="">Select Job Type</option>
+            <option value="Full Time">Full Time</option>
+            <option value="Part Time">Part Time</option>
+            <option value="Internship">Internship</option>
+            <option value="Remote">Remote</option>
+        </select>
+
+        <label>Job Description</label>
+        <textarea name="description"
+                  placeholder="Job Description"
+                  required></textarea>
+
+        <label>Salary</label>
+        <input type="text" name="salary"
+               placeholder="Enter Salary">
+
+        <label>Job Location</label>
+        <input type="text" name="location"
+               placeholder="Enter Job Location"
+               required>
+
+        <button type="submit">Publish Job</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

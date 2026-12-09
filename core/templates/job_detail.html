@@ -1,0 +1,28 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+<div class="col-md-8">
+<div class="card p-4">
+<h2 class="page-title">{{ job.title }}</h2>
+<p><strong>Posted by:</strong> {{ job.posted_by.username|default:"N/A" }}</p>
+<p><strong>Location:</strong> {{ job.location }}</p>
+<p><strong>Job Type:</strong> {{ job.job_type }}</p>
+<p><strong>Salary:</strong> {{ job.salary }}</p>
+<hr>
+<h5>Description</h5>
+<p>{{ job.description|linebreaks }}</p>
+{% if user.is_authenticated %}
+{% if already_applied %}
+<div class="alert alert-success">You have already applied for this job.</div>
+{% else %}
+<form method="POST" action="{% url 'apply_job' job.id %}">
+{% csrf_token %}
+<button class="btn btn-primary">Apply Now</button>
+</form>
+{% endif %}
+{% endif %}
+<a href="{% url 'job_list' %}" class="btn btn-secondary mt-3">Back to Jobs</a>
+</div>
+</div>
+</div>
+{% endblock %}

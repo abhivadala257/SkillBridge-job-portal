@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SkillBridge - Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #312e81);
+            min-height: 100vh;
+            color: white;
+        }
+
+        header {
+            background: #1e293b;
+            padding: 22px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        header h1 {
+            color: #a78bfa;
+            font-size: 30px;
+        }
+
+        header p {
+            color: #cbd5e1;
+            margin-top: 8px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 60px auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .welcome {
+            margin-bottom: 40px;
+        }
+
+        .welcome h2 {
+            font-size: 28px;
+            color: #a78bfa;
+            margin-bottom: 12px;
+        }
+
+        .welcome p {
+            color: #cbd5e1;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: #1e293b;
+            width: 320px;
+            padding: 35px 25px;
+            border-radius: 15px;
+            border: 1px solid #475569;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            border-color: #a78bfa;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .icon {
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            color: #a78bfa;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #cbd5e1;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #7c3aed;
+            color: white;
+            padding: 13px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #6d28d9;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #94a3b8;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                margin: 30px auto;
+            }
+
+            .card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>SkillBridge</h1>
+        <p>Connect Skills With Opportunities</p>
+    </header>
+
+    <div class="container">
+
+        <div class="welcome">
+            <h2>Welcome {{ request.user.username }}!</h2>
+            <p>Choose your dashboard and start your journey.</p>
+        </div>
+
+        <div class="cards">
+
+            {% if profile.user_type == "Job Giver" %}
+
+            <div class="card">
+                <div class="icon">💼</div>
+                <h3>Job Giver</h3>
+                <p>
+                    Post new job opportunities,
+                    manage your job listings and
+                    connect with talented people.
+                </p>
+                <a href="{% url 'post_job' %}" class="btn">
+                    Post a Job
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="icon">📋</div>
+                <h3>My Posted Jobs</h3>
+                <p>
+                    View your posted jobs,
+                    manage job listings and
+                    check applications from job seekers.
+                </p>
+                <a href="{% url 'my_jobs' %}" class="btn">
+                    View My Jobs
+                </a>
+            </div>
+
+            {% elif profile.user_type == "Job Seeker" %}
+
+            <div class="card">
+                <div class="icon">🔍</div>
+                <h3>Job Seeker</h3>
+                <p>
+                    Explore part-time jobs,
+                    discover freelancing opportunities
+                    and find your next career opportunity.
+                </p>
+                <a href="{% url 'job_list' %}" class="btn">
+                    Find Jobs
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="icon">📄</div>
+                <h3>My Applications</h3>
+                <p>
+                    View all your submitted job applications
+                    and check their current status.
+                </p>
+                <a href="{% url 'my_applications' %}" class="btn">
+                    View Applications
+                </a>
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <footer>
+        © 2026 SkillBridge. All Rights Reserved.
+    </footer>
+
+</body>
+</html>

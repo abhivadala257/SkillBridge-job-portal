@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | SkillBridge</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #faf8f4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 950px;
+            min-height: 570px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(70, 50, 90, 0.12);
+        }
+
+        .welcome-section {
+            background: linear-gradient(145deg, #805bb5, #a88bd1);
+            color: white;
+            padding: 55px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 55px;
+        }
+
+        .logo span {
+            font-family: 'Caveat', cursive;
+            font-size: 38px;
+            color: #ffe0c9;
+        }
+
+        .welcome-section h1 {
+            font-size: 34px;
+            line-height: 1.4;
+            margin-bottom: 18px;
+        }
+
+        .welcome-section p {
+            font-size: 14px;
+            line-height: 1.9;
+            color: #f4edff;
+        }
+
+        .welcome-note {
+            margin-top: 35px;
+            padding: 17px;
+            background: rgba(255,255,255,0.13);
+            border-radius: 13px;
+            font-size: 13px;
+        }
+
+        .form-section {
+            padding: 55px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-section h2 {
+            font-size: 29px;
+            color: #352747;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: #888;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 21px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #49375e;
+            margin-bottom: 8px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #e5ddec;
+            border-radius: 10px;
+            outline: none;
+            font-size: 13px;
+            background: #fdfcff;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #805bb5;
+            box-shadow: 0 0 0 3px rgba(128,91,181,0.10);
+        }
+
+        .password-box {
+            position: relative;
+        }
+
+        .password-box input {
+            padding-right: 65px;
+        }
+
+        .show-password {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            color: #805bb5;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: #805bb5;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background: #68449e;
+            transform: translateY(-2px);
+        }
+
+        .register-link {
+            text-align: center;
+            font-size: 13px;
+            color: #777;
+            margin-top: 25px;
+        }
+
+        .register-link a {
+            color: #805bb5;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        .back-home {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #999;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        .messages {
+            margin-bottom: 15px;
+            color: #b42318;
+            font-size: 13px;
+        }
+
+        @media (max-width: 700px) {
+            .login-container {
+                grid-template-columns: 1fr;
+                max-width: 430px;
+            }
+
+            .welcome-section {
+                padding: 30px;
+            }
+
+            .logo {
+                margin-bottom: 20px;
+            }
+
+            .welcome-section h1 {
+                font-size: 26px;
+            }
+
+            .welcome-note {
+                display: none;
+            }
+
+            .form-section {
+                padding: 35px 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="welcome-section">
+        <div class="logo">Skill<span>Bridge</span></div>
+
+        <h1>Welcome Back!</h1>
+
+        <p>
+            Your next opportunity is just one step away.
+            Login to SkillBridge and continue connecting
+            with opportunities and talented people.
+        </p>
+
+        <div class="welcome-note">
+            ✨ Connect with opportunities. Build your future.
+        </div>
+    </div>
+
+    <div class="form-section">
+
+        <h2>Login</h2>
+        <p class="subtitle">Enter your account details to continue.</p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="messages">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="input-group">
+                <label>Username / Email</label>
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Enter your username or email"
+                    value="{{ request.POST.username }}"
+                    required
+                >
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+
+                <div class="password-box">
+                    <input
+                        type="password"
+                        name="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="show-password"
+                        onclick="togglePassword()"
+                    >
+                        Show
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="login-btn">
+                Login to Your Account →
+            </button>
+        </form>
+
+        <div class="register-link">
+            Don't have an account?
+            <a href="{% url 'register' %}">Register Now</a>
+        </div>
+
+        <a href="/" class="back-home">← Back to Home</a>
+
+    </div>
+</div>
+
+<script>
+    function togglePassword() {
+        const password = document.getElementById("password");
+        const button = document.querySelector(".show-password");
+
+        if (password.type === "password") {
+            password.type = "text";
+            button.textContent = "Hide";
+        } else {
+            password.type = "password";
+            button.textContent = "Show";
+        }
+    }
+</script>
+
+</body>
+</html>

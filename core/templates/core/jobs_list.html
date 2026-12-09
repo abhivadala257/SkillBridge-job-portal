@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Available Jobs - SkillBridge</title>
+
+    <style>
+        body {
+            background: #0f172a;
+            color: white;
+            font-family: Arial;
+            padding: 25px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #a78bfa;
+        }
+
+        .job {
+            background: #1e293b;
+            padding: 22px;
+            margin: 20px auto;
+            max-width: 600px;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .job:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px #a78bfa55;
+        }
+
+        h2 {
+            color: #a78bfa;
+        }
+
+        p {
+            color: #cbd5e1;
+        }
+
+        a {
+            color: #a78bfa;
+            text-decoration: none;
+        }
+
+        .view-btn {
+            display: inline-block;
+            background: #8b5cf6;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 7px;
+            margin-top: 10px;
+        }
+
+        .view-btn:hover {
+            background: #7c3aed;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Available Jobs</h1>
+
+{% for job in jobs %}
+
+<div class="job">
+
+    <h2>{{ job.title }}</h2>
+
+    <p>Category: {{ job.category }}</p>
+
+    <p>Description: {{ job.description }}</p>
+
+    <p>Salary: {{ job.salary }}</p>
+
+    <p>Location: {{ job.location }}</p>
+
+    <p>Posted By: {{ job.employer }}</p>
+
+    <p>Contact: {{ job.email }}</p>
+
+    <a href="{% url 'job_detail' job.id %}" class="view-btn">
+        View Job Details
+    </a>
+
+</div>
+
+{% empty %}
+
+<h2 style="text-align:center;">
+    No Jobs Available Yet!
+</h2>
+
+{% endfor %}
+
+</body>
+</html>

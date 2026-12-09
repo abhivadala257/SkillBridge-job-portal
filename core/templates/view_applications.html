@@ -1,0 +1,39 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2 class="page-title">Applicants for {{ job.title }}</h2>
+<div class="card p-4 mt-3">
+{% if applications %}
+<div class="table-responsive">
+<table class="table table-bordered">
+<thead class="table-dark">
+<tr><th>#</th><th>Applicant</th><th>Email</th><th>Applied Date</th><th>Status</th><th>Action</th></tr>
+</thead>
+<tbody>
+{% for application in applications %}
+<tr>
+<td>{{ forloop.counter }}</td>
+<td>{{ application.applicant.username }}</td>
+<td>{{ application.applicant.email }}</td>
+<td>{{ application.applied_at|date:"d-m-Y" }}</td>
+<td>{{ application.status }}</td>
+<td>
+<form method="POST" action="{% url 'update_application_status' application.id 'Accepted' %}" class="d-inline">
+{% csrf_token %}
+<button class="btn btn-success btn-sm">Accept</button>
+</form>
+<form method="POST" action="{% url 'update_application_status' application.id 'Rejected' %}" class="d-inline">
+{% csrf_token %}
+<button class="btn btn-danger btn-sm">Reject</button>
+</form>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+<p>No applicants yet.</p>
+{% endif %}
+<a href="{% url 'my_jobs' %}" class="btn btn-secondary">Back</a>
+</div>
+{% endblock %}

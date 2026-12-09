@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post a Job - SkillBridge</title>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f172a, #312e81);
+            font-family: Arial, sans-serif;
+            color: white;
+            padding: 30px;
+        }
+
+        .container {
+            background: #1e293b;
+            max-width: 500px;
+            margin: 30px auto;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        h1 {
+            color: #a78bfa;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            box-sizing: border-box;
+            background: #0f172a;
+            border: 1px solid #475569;
+            border-radius: 7px;
+            color: white;
+        }
+
+        textarea {
+            min-height: 100px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 20px;
+            background: #7c3aed;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #6d28d9;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Post a New Job</h1>
+
+    <form method="POST" action="{% url 'create_job' %}">
+        {% csrf_token %}
+
+        <label>Job Title</label>
+        <input type="text" name="title"
+               placeholder="Enter Job Title" required>
+
+        <label>Job Type</label>
+        <select name="job_type" required>
+            <option value="">Select Job Type</option>
+            <option value="Full Time">Full Time</option>
+            <option value="Part Time">Part Time</option>
+            <option value="Internship">Internship</option>
+            <option value="Work From Home">Work From Home</option>
+        </select>
+
+        <label>Job Description</label>
+        <textarea name="description"
+                  placeholder="Enter Job Description"
+                  required></textarea>
+
+        <label>Salary</label>
+        <input type="text" name="salary"
+               placeholder="Enter Salary">
+
+        <label>Job Location</label>
+        <input type="text" name="location"
+               placeholder="Enter Job Location" required>
+
+        <button type="submit">Publish Job</button>
+
+    </form>
+</div>
+</body>
+</html>

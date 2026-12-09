@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applicants - SkillBridge</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a, #312e81);
+            color: white;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+
+        .header p {
+            color: #cbd5e1;
+            font-size: 16px;
+        }
+
+        .job-title {
+            color: #a78bfa;
+            font-weight: bold;
+        }
+
+        .applicant-card {
+            background: #1e293b;
+            border: 1px solid #475569;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        }
+
+        .applicant-card h3 {
+            color: #a78bfa;
+            font-size: 21px;
+            margin-bottom: 15px;
+        }
+
+        .applicant-card p {
+            color: #e2e8f0;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .status {
+            color: #fbbf24;
+            font-weight: bold;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            padding: 11px 25px;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        .accept {
+            background: #16a34a;
+        }
+
+        .reject {
+            background: #dc2626;
+        }
+
+        .back {
+            display: inline-block;
+            background: #7c3aed;
+            margin-top: 20px;
+        }
+
+        .empty {
+            background: #1e293b;
+            border: 1px solid #475569;
+            border-radius: 15px;
+            text-align: center;
+            padding: 40px 20px;
+            color: #cbd5e1;
+            font-size: 17px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 35px;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            .header h1 {
+                font-size: 25px;
+            }
+
+            .applicant-card {
+                padding: 18px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                text-align: center;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>SkillBridge</h1>
+        <p>Manage Your Job Applicants</p>
+        <br>
+        <h2>Applicants for
+            <span class="job-title">{{ job.title }}</span>
+        </h2>
+    </div>
+
+    {% for application in applications %}
+
+    <div class="applicant-card">
+
+        <h3>Applicant Details</h3>
+
+        <p>
+            <strong>Username:</strong>
+            {{ application.applicant.username }}
+        </p>
+
+        <p>
+            <strong>Email:</strong>
+            {{ application.applicant.email }}
+        </p>
+
+        <p>
+            <strong>Status:</strong>
+            <span class="status">
+                {{ application.status|default:"Pending" }}
+            </span>
+        </p>
+
+        {% if application.status == "Pending" or not application.status %}
+
+        <div class="actions">
+
+            <form method="POST"
+                  action="{% url 'update_application_status' application.id 'Accepted' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn accept">
+                    Accept
+                </button>
+            </form>
+
+            <form method="POST"
+                  action="{% url 'update_application_status' application.id 'Rejected' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn reject">
+                    Reject
+                </button>
+            </form>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    {% empty %}
+
+    <div class="empty">
+        <h3>No Applications Yet!</h3>
+        <p>Currently, no applicants have applied for this job.</p>
+    </div>
+
+    {% endfor %}
+
+    <div style="text-align:center;">
+        <a href="{% url 'my_jobs' %}" class="btn back">
+            ← Back to My Jobs
+        </a>
+    </div>
+
+    <div class="footer">
+        © 2026 SkillBridge | Connecting Talent With Opportunities
+    </div>
+
+</div>
+
+</body>
+</html>

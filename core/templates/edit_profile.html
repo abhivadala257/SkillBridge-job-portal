@@ -1,0 +1,44 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+<div class="col-md-7">
+<div class="card p-4">
+<h2 class="page-title">Edit Profile</h2>
+<form method="POST" enctype="multipart/form-data">
+{% csrf_token %}
+<div class="mb-3">
+<label>Username</label>
+<input class="form-control" value="{{ request.user.username }}" disabled>
+</div>
+<div class="mb-3">
+<label>Email</label>
+<input class="form-control" value="{{ request.user.email }}" disabled>
+</div>
+<div class="mb-3">
+<label>Phone</label>
+<input name="phone" class="form-control" value="{{ profile.phone }}">
+</div>
+{% if seeker %}
+<div class="mb-3">
+<label>Qualification</label>
+<input name="qualification" class="form-control" value="{{ seeker.qualification }}">
+</div>
+<div class="mb-3">
+<label>Skills</label>
+<textarea name="skills" class="form-control">{{ seeker.skills }}</textarea>
+</div>
+<div class="mb-3">
+<label>Experience</label>
+<input name="experience" class="form-control" value="{{ seeker.experience }}">
+</div>
+<div class="mb-3">
+<label>Resume</label>
+<input type="file" name="resume" class="form-control">
+</div>
+{% endif %}
+<button class="btn btn-primary" type="submit">Save Profile</button>
+</form>
+</div>
+</div>
+</div>
+{% endblock %}

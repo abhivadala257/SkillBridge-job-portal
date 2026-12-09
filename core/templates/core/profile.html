@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | SkillBridge</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #faf8f4;
+            color: #352747;
+            padding: 35px 18px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #805bb5;
+            font-size: 30px;
+        }
+
+        .header p {
+            color: #888;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 10px 35px rgba(70,50,90,0.09);
+        }
+
+        .avatar {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            background: #eee5fa;
+            color: #805bb5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 35px;
+            font-weight: 700;
+            margin: 0 auto 15px;
+        }
+
+        .username {
+            text-align: center;
+            font-size: 23px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .user-type {
+            text-align: center;
+            color: #805bb5;
+            font-size: 13px;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            color: #805bb5;
+            font-size: 17px;
+            margin: 25px 0 15px;
+            padding-bottom: 9px;
+            border-bottom: 1px solid #eee6f5;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .detail-box {
+            background: #fcfaff;
+            border: 1px solid #eee7f5;
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+        .detail-box label {
+            color: #999;
+            display: block;
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .detail-box p {
+            color: #49375e;
+            font-size: 14px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .action {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #805bb5;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            background: #68449e;
+        }
+
+        .back {
+            display: block;
+            margin-top: 18px;
+            color: #805bb5;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            .profile-card {
+                padding: 25px 18px;
+            }
+
+            .details {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>My Profile</h1>
+        <p>Welcome to your SkillBridge profile</p>
+    </div>
+
+    <div class="profile-card">
+
+        <div class="avatar">
+            {{ request.user.username|first|upper }}
+        </div>
+
+        <div class="username">
+            {{ request.user.username }}
+        </div>
+
+        <div class="user-type">
+            {{ profile.user_type }}
+        </div>
+
+        <h3 class="section-title">Personal Information</h3>
+
+        <div class="details">
+
+            <div class="detail-box">
+                <label>Username</label>
+                <p>{{ request.user.username|default:"Not provided" }}</p>
+            </div>
+
+            <div class="detail-box">
+                <label>Email Address</label>
+                <p>{{ request.user.email|default:"Not provided" }}</p>
+            </div>
+
+            <div class="detail-box">
+                <label>Phone Number</label>
+                <p>{{ profile.phone|default:"Not provided" }}</p>
+            </div>
+
+            <div class="detail-box">
+                <label>Account Type</label>
+                <p>{{ profile.user_type }}</p>
+            </div>
+
+        </div>
+
+        {% if seeker %}
+        <h3 class="section-title">Job Seeker Information</h3>
+
+        <div class="details">
+
+            <div class="detail-box">
+                <label>Qualification</label>
+                <p>{{ seeker.qualification|default:"Not provided" }}</p>
+            </div>
+
+            <div class="detail-box">
+                <label>Skills</label>
+                <p>{{ seeker.skills|default:"Not provided" }}</p>
+            </div>
+
+            <div class="detail-box">
+                <label>Experience</label>
+                <p>{{ seeker.experience|default:"Not provided" }}</p>
+            </div>
+
+            <div class="detail-box">
+                <label>Resume</label>
+                {% if seeker.resume %}
+                    <p><a href="{{ seeker.resume.url }}" target="_blank">View Resume</a></p>
+                {% else %}
+                    <p>Not uploaded</p>
+                {% endif %}
+            </div>
+
+        </div>
+        {% endif %}
+
+        <div class="action">
+            <a href="{% url 'edit_profile' %}" class="btn">
+    Edit Profile →
+</a>
+            <a href="{% url 'dashboard' %}" class="back">← Back to Dashboard</a>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SkillBridge | Connect & Grow</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #faf8f4;
+            font-family: 'Poppins', sans-serif;
+            color: #303047;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 8%;
+            background: #ffffff;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 800;
+            color: #7355a5;
+        }
+
+        .logo span {
+            color: #e59b75;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #44445a;
+            margin-left: 25px;
+            font-size: 14px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 85px 20px 55px;
+            background: linear-gradient(
+                120deg, #f1eaff, #fff1e8, #e8f7ef
+            );
+        }
+
+        .hero h1 {
+            font-size: clamp(35px, 6vw, 58px);
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: #805bb5;
+            font-family: 'Caveat', cursive;
+            font-style: italic;
+        }
+
+        .hero p {
+            margin: 20px auto;
+            max-width: 600px;
+            color: #666579;
+            line-height: 1.8;
+        }
+
+        .main-btn {
+            display: inline-block;
+            background: #805bb5;
+            color: white;
+            padding: 13px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        .section {
+            padding: 55px 8%;
+            text-align: center;
+        }
+
+        .section h2 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .handwriting {
+            font-family: 'Caveat', cursive;
+            font-style: italic;
+            font-size: 34px;
+            color: #805bb5;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+            max-width: 850px;
+            margin: 35px auto;
+        }
+
+        .card {
+            padding: 35px 25px;
+            border-radius: 22px;
+            text-align: left;
+        }
+
+        .giver {
+            background: #f0eaff;
+        }
+
+        .seeker {
+            background: #e5f5eb;
+        }
+
+        .card h3 {
+            font-size: 23px;
+            margin: 15px 0 10px;
+        }
+
+        .card p {
+            color: #666579;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .card a {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 11px 22px;
+            border-radius: 25px;
+            background: #805bb5;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .seeker a {
+            background: #37956a;
+        }
+
+        .icon {
+            font-size: 38px;
+        }
+
+        /* LOGIN SECTION */
+
+        .login-section {
+            max-width: 600px;
+            margin: 10px auto 55px;
+            padding: 30px 20px;
+            background: #ffffff;
+            border-radius: 22px;
+            box-shadow: 0 5px 20px rgba(80, 60, 110, 0.08);
+            text-align: center;
+        }
+
+        .login-section h3 {
+            font-size: 22px;
+            color: #303047;
+            margin-bottom: 8px;
+        }
+
+        .login-section p {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .login-btn {
+            display: inline-block;
+            background: #805bb5;
+            color: white;
+            padding: 13px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background: #68439d;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            background: #ffffff;
+            padding: 25px;
+            text-align: center;
+            color: #777;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 8px;
+                font-size: 12px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding-top: 60px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">Skill<span>Bridge.</span></div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="#about">About</a>
+            <a href="#join">Join Us</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>
+            Connect People.<br>
+            Create <span>Opportunities.</span>
+        </h1>
+
+        <p>
+            Find local jobs, discover talented workers
+            and connect with people around you.
+            Your next opportunity starts here!
+        </p>
+
+        <a href="#join" class="main-btn">
+            Get Started →
+        </a>
+    </section>
+
+    <section class="section" id="join">
+
+        <h2>Welcome to SkillBridge</h2>
+
+        <div class="handwriting">
+            What brings you here?
+        </div>
+
+        <div class="cards">
+
+            <div class="card giver">
+                <div class="icon">💼</div>
+
+                <h3>I Want to Hire</h3>
+
+                <p>
+                    Looking for workers?
+                    Post your job and connect
+                    with skilled people near you.
+                </p>
+
+                <a href="{% url 'hire' %}">
+                    Register as Job Giver →
+                </a>
+            </div>
+
+            <div class="card seeker">
+                <div class="icon">👨‍🔧</div>
+
+                <h3>I Want a Job</h3>
+
+                <p>
+                    Looking for work?
+                    Discover local opportunities
+                    and connect with job providers.
+                </p>
+
+                <a href="{% url 'register' %}">
+                    Register as Job Seeker →
+                </a>
+            </div>
+
+        </div>
+
+        <!-- LOGIN OPTION -->
+
+        <div class="login-section">
+
+            <h3>Already Have an Account?</h3>
+
+            <p>
+                Welcome back! Login to continue your journey with SkillBridge.
+            </p>
+
+            <a href="{% url 'login' %}" class="login-btn">
+                Login to Your Account →
+            </a>
+
+        </div>
+
+    </section>
+
+    <section class="section" id="about">
+        <h2>Opportunities Around You</h2>
+
+        <div class="handwriting">
+            Skills meet opportunities!
+        </div>
+
+        <p style="margin-top:15px; color:#666579;">
+            One platform. Two communities. Endless possibilities.
+        </p>
+    </section>
+
+    <footer>
+        © 2026 SkillBridge. Connecting people and opportunities.
+    </footer>
+
+</body>
+</html>
